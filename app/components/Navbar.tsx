@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
 interface NavbarProps {
@@ -22,14 +23,14 @@ const Navbar: React.FC<NavbarProps> = ({
   const sections = ["hero", "about", "skills", "projects", "contact"];
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300`}
-    >
+    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-18">
+        {/* LOGO + NOM + PHOTO */}
         <div
-          className="flex-shrink-0 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer"
           onClick={() => scrollToSection("hero")}
         >
+          {/* Nom */}
           <span
             className={
               isDarkMode
@@ -37,8 +38,20 @@ const Navbar: React.FC<NavbarProps> = ({
                 : "text-2xl font-bold text-blue-800"
             }
           >
-            ANDRIANAVALONA KENNY ANTONIO
+            KENNY ANTONIO
           </span>
+
+          <div className="hidden md:block w-10 h-10 relative">
+            <Image
+              src="/photo.jpg"
+              alt="Kenny Antonio"
+              fill
+              priority
+              className={`rounded-full object-cover border-2 transition-transform hover:scale-110 ${
+                isDarkMode ? "border-pink-400" : "border-blue-500"
+              }`}
+            />
+          </div>
         </div>
 
         <div className="hidden md:flex items-center space-x-8">

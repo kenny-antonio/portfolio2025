@@ -221,19 +221,24 @@ const Contact: React.FC<ContactProps> = ({ isDarkMode }) => {
             <p className="text-purple-200 mb-6">
               Ou contactez-moi directement via :
             </p>
-            <div className="flex gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4">
               <a
                 href="mailto:kennyantonio.andrianavalona@gmail.com"
-                className="flex items-center gap-2 text-purple-300 hover:text-pink-400 transition-colors"
+                className="flex items-center gap-2 text-purple-300 hover:text-pink-400 transition-colors text-sm sm:text-base break-all sm:break-normal"
               >
-                <Mail className="w-5 h-5" />{" "}
-                kennyantonio.andrianavalona@gmail.com
+                <Mail className="w-5 h-5 flex-shrink-0" />
+                <span className="break-all">
+                  kennyantonio.andrianavalona@gmail.com
+                </span>
               </a>
+
               <a
                 href="https://www.linkedin.com/in/kenny-antonio-andrianavalona-9291242a1/"
-                className="flex items-center gap-2 text-purple-300 hover:text-pink-400 transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-purple-300 hover:text-pink-400 transition-colors text-sm sm:text-base"
               >
-                <FaLinkedin className="w-5 h-5" />{" "}
+                <FaLinkedin className="w-5 h-5 flex-shrink-0" />
                 linkedin/in/kenny-antonio-andrianavalona
               </a>
             </div>

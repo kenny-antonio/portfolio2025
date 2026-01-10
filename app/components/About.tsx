@@ -15,7 +15,7 @@ interface AboutProps {
 const About: React.FC<AboutProps> = ({ isDarkMode }) => {
   const stats: Stat[] = [
     { icon: "📁", label: "Projets réalisés", value: "5+" },
-    { icon: "⏳", label: "Années d’expérience", value: "3" },
+    { icon: "⏳", label: "Années d’étude", value: "3" },
   ];
 
   return (
@@ -38,7 +38,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode }) => {
       <div className="flex flex-col md:flex-row items-center gap-12 mb-16 w-full max-w-5xl">
         <div className="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden mx-auto md:mx-0 flex-shrink-0 bg-gray-300">
           <Image
-            src="/image/photo.jpg"
+            src="/image/photo.jpeg"
             alt="Kenny Antonio"
             width={320}
             height={320}

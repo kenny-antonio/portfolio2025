@@ -1,6 +1,17 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import {
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ChevronDown,
+  Palette,
+  Code,
+  Zap,
+} from "lucide-react";
+import { motion } from "framer-motion";
 
 import About from "@/app/components/About";
 import Skills from "@/app/components/Skills";
@@ -9,15 +20,11 @@ import Contact from "@/app/components/Contact";
 import Footer from "@/app/components/Footer";
 import { Skill, Project } from "@/app/types/types";
 
-// Icônes pour les compétences
-import { Palette, Code, Zap } from "lucide-react";
-
-// Données
 const skillsData: Skill[] = [
   {
     name: "Frontend",
     icon: <Palette className="w-6 h-6" />,
-    items: ["Next.js","React", "TypeScript", "Tailwind CSS", "HTML5", "CSS3" ],
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML5", "CSS3"],
   },
   {
     name: "Backend",
@@ -62,7 +69,7 @@ const sections = ["hero", "about", "skills", "projects", "contact"] as const;
 
 const Home: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
-  const [activeSection, setActiveSection] = useState<string>("hero");
+  const [activeSection, setActiveSection] = useState("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
 
@@ -77,14 +84,12 @@ const Home: React.FC = () => {
       });
       if (current) setActiveSection(current);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    el?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMobileMenuOpen(false);
   };
 
@@ -96,7 +101,6 @@ const Home: React.FC = () => {
           : "bg-blue-50 text-blue-900 transition-colors duration-500"
       }
     >
-      {/* Navbar */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrollY > 50
@@ -106,29 +110,39 @@ const Home: React.FC = () => {
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-18">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-12 md:h-16 py-1 md:py-3">
           <div
-            className="flex-shrink-0 cursor-pointer"
+            className="flex items-center gap-2 md:gap-3 cursor-pointer"
             onClick={() => scrollToSection("hero")}
           >
             <span
-              className={
+              className={`font-bold ${
                 isDarkMode
-                  ? "text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
-                  : "text-2xl font-bold text-blue-800"
-              }
+                  ? "bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+                  : "text-blue-800"
+              } text-[clamp(1rem,5vw,1.5rem)] sm:text-[clamp(1.2rem,5vw,1.8rem)] md:text-[clamp(2rem,2.5vw,2.5rem)]`}
             >
-              ANDRIANAVALONA KENNY ANTONIO
+              KENNY ANTONIO
             </span>
+            <div className="hidden sm:block w-8 h-8 md:w-10 md:h-10 relative">
+              <Image
+                src="/image/photo.jpeg"
+                alt="Kenny Antonio"
+                fill
+                priority
+                className={`rounded-full object-cover border-2 ${
+                  isDarkMode ? "border-pink-400" : "border-blue-500"
+                }`}
+              />
+            </div>
           </div>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {sections.map((section) => (
               <button
                 key={section}
                 onClick={() => scrollToSection(section)}
-                className={`capitalize transition-colors duration-300 ${
+                className={`capitalize transition-colors duration-300 text-sm md:text-base ${
                   activeSection === section
                     ? isDarkMode
                       ? "text-pink-400"
@@ -151,39 +165,31 @@ const Home: React.FC = () => {
             ))}
           </div>
 
-          {/* Toggle + Mobile Menu */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-3 ml-auto">
             <button
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              className="p-1 md:p-2 rounded-full bg-white/10 hover:bg-white/20 flex-shrink-0"
             >
               {isDarkMode ? (
-                <Sun className="w-6 h-6 text-yellow-400" />
+                <Sun className="w-5 h-5 md:w-6 md:h-6 text-yellow-400" />
               ) : (
-                <Moon className="w-6 h-6 text-purple-300" />
+                <Moon className="w-5 h-5 md:w-6 md:h-6 text-purple-300" />
               )}
             </button>
 
-            <div className="md:hidden">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={
-                  isDarkMode
-                    ? "text-purple-200 hover:text-pink-400"
-                    : "text-blue-800 hover:text-blue-600"
-                }
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
-              </button>
-            </div>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-1 flex-shrink-0"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-white" />
+              ) : (
+                <Menu className="w-5 h-5 text-white" />
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div
             className={
@@ -197,7 +203,7 @@ const Home: React.FC = () => {
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
-                  className={`block w-full text-left px-3 py-2 rounded-md capitalize transition-colors ${
+                  className={`block w-full text-left px-3 py-2 rounded-md capitalize text-sm transition-colors ${
                     activeSection === section
                       ? isDarkMode
                         ? "bg-purple-500/20 text-pink-400"
@@ -223,53 +229,66 @@ const Home: React.FC = () => {
         )}
       </nav>
 
-      {/* Hero Section */}
       <section
         id="hero"
-        className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 pt-16"
+        className="min-h-screen flex flex-col items-center justify-center px-4 pt-20 md:pt-24 relative"
       >
-        <div className="relative z-10 text-center">
-          <h3
-            className={`text-6xl md:text-6xl font-bold mb-4 ${
-              isDarkMode
-                ? "bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent"
-                : "text-blue-800"
-            }`}
-          >
-            BIENVENUE SUR MON PORTFOLIO
-          </h3>
-          <p
-            className={
-              isDarkMode
-                ? "text-purple-200 text-2xl md:text-3xl mb-8 font-light"
-                : "text-blue-800 text-2xl md:text-3xl mb-8 font-light"
-            }
-          >
-            Développeur Full-Stack
-          </p>
-          <button
-            onClick={() => scrollToSection("projects")}
-            className={`px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-all duration-300 ${
-              isDarkMode
-                ? "bg-gradient-to-r from-purple-500 to-pink-500"
-                : "bg-blue-400 text-white hover:bg-blue-500"
-            }`}
-          >
-            Découvrir mes projets
-          </button>
-        </div>
+        <motion.h3
+          className={`font-bold mb-4 text-center ${
+            isDarkMode
+              ? "bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent"
+              : "text-blue-800"
+          } text-[clamp(1.5rem,5vw,3rem)] sm:text-[clamp(2rem,6vw,3.5rem)] md:text-[clamp(2.5rem,3vw,5rem)]`}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          BONJOUR, JE SUIS
+        </motion.h3>
+
+        <motion.h3
+          className={`font-bold mb-4 flex flex-wrap justify-center gap-0.5 sm:gap-1 md:gap-1 text-center ${
+            isDarkMode
+              ? "bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-500 bg-clip-text text-transparent"
+              : "text-blue-800"
+          } text-[clamp(2rem,6vw,3rem)] sm:text-[clamp(2.5rem,5vw,4rem)] md:text-[clamp(3rem,3vw,5rem)]`}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
+        >
+          {"ANDRIANAVALONA KENNY ANTONIO".split("").map((letter, i) => (
+            <motion.span
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0 },
+              }}
+            >
+              {letter === " " ? "\u00A0" : letter}
+            </motion.span>
+          ))}
+        </motion.h3>
+
+        <p className="text-[clamp(1rem,4vw,1.5rem)] sm:text-[clamp(1.2rem,3vw,1.75rem)] md:text-[clamp(1.5rem,2vw,2rem)] mb-8 font-light text-center">
+          Développeur Full-Stack
+        </p>
+
+        <button
+          onClick={() => scrollToSection("projects")}
+          className="px-6 py-2 md:px-8 md:py-3 rounded-full font-semibold text-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:scale-105 transition"
+        >
+          Découvrir mes projets
+        </button>
 
         <div className="absolute bottom-10 animate-bounce">
           <ChevronDown
             onClick={() => scrollToSection("about")}
-            className={
-              isDarkMode ? "w-8 h-8 text-purple-300" : "w-8 h-8 text-blue-800"
-            }
+            className="w-8 h-8 text-purple-300"
           />
         </div>
       </section>
 
-      {/* Sections */}
       <About isDarkMode={isDarkMode} />
       <Skills isDarkMode={isDarkMode} skills={skillsData} />
       <Projects isDarkMode={isDarkMode} projects={projectsData} />
