@@ -111,19 +111,11 @@ const Home: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-12 md:h-16 py-1 md:py-3">
+          {/* Logo / Nom */}
           <div
             className="flex items-center gap-2 md:gap-3 cursor-pointer"
             onClick={() => scrollToSection("hero")}
           >
-            <span
-              className={`font-bold ${
-                isDarkMode
-                  ? "bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
-                  : "text-blue-800"
-              } text-[clamp(1rem,5vw,1.5rem)] sm:text-[clamp(1.2rem,5vw,1.8rem)] md:text-[clamp(2rem,2.5vw,2.5rem)]`}
-            >
-              KENNY ANTONIO
-            </span>
             <div className="hidden sm:block w-8 h-8 md:w-10 md:h-10 relative">
               <Image
                 src="/image/photo.jpeg"
@@ -135,8 +127,18 @@ const Home: React.FC = () => {
                 }`}
               />
             </div>
+            <span
+              className={`font-bold text-[clamp(1rem,4vw,1.5rem)] sm:text-[clamp(1.2rem,4vw,1.8rem)] md:text-[clamp(1.5rem,2vw,2rem)] ${
+                isDarkMode
+                  ? "bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+                  : "text-blue-800"
+              }`}
+            >
+              KENNY ANTONIO
+            </span>
           </div>
 
+          {/* Menu Desktop */}
           <div className="hidden md:flex items-center space-x-6">
             {sections.map((section) => (
               <button
@@ -165,7 +167,8 @@ const Home: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 md:gap-3 ml-auto">
+          {/* Bouton Dark Mode + Menu Mobile */}
+          <div className="flex items-center gap-2 md:gap-3">
             <button
               onClick={() => setIsDarkMode(!isDarkMode)}
               className="p-1 md:p-2 rounded-full bg-white/10 hover:bg-white/20 flex-shrink-0"
@@ -179,17 +182,18 @@ const Home: React.FC = () => {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1 flex-shrink-0"
+              className="md:hidden p-2 flex-shrink-0"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-white" />
+                <X className="w-6 h-6 text-white" />
               ) : (
-                <Menu className="w-5 h-5 text-white" />
+                <Menu className="w-6 h-6 text-white" />
               )}
             </button>
           </div>
         </div>
 
+        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div
             className={

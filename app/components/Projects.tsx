@@ -1,7 +1,8 @@
 "use client";
+
 import React from "react";
 import Image from "next/image";
-import { Project } from "../types/types";
+import { Project } from "@/app/types/types";
 
 interface ProjectsProps {
   isDarkMode: boolean;
@@ -41,7 +42,7 @@ const Projects: React.FC<ProjectsProps> = ({ isDarkMode, projects }) => {
                 />
                 <div
                   className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-60 transition-opacity duration-500`}
-                ></div>
+                />
               </div>
 
               <div className="p-6">
